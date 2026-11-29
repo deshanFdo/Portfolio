@@ -642,6 +642,15 @@
 .card3 .openCircle {
   border-color: #5e253055;
 }
+
+.card4 { grid-column: 1 / -1; background: #101b22; color: #e9f0e9; }
+.card4 .projectOpen { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); grid-template-rows: auto minmax(230px,1fr); min-height: 310px; }
+.card4 .cardTop { grid-column: 1 / -1; }
+.card4 .projectArt { grid-column: 1; grid-row: 2; height: 100%; min-height: 240px; }
+.card4 .cardBottom { grid-column: 2; grid-row: 2; align-self: stretch; border-top: 0; border-left: 1px solid #ffffff20; margin-top: 0; padding: 32px; }
+.card4 .cardTop,.card4 .cardBottom>div>span { color: #8fb6b9; }
+.card4 .openCircle { border-color: #7dd5d366; color: #92d7d4; }
+
 .apiArt {
   position: relative;
   max-width: 420px;
@@ -855,6 +864,19 @@
   color: var(--yellow);
   font-size: 43px;
 }
+
+.audioArt { position: relative; width: 100%; height: 100%; min-height: 230px; display: grid; place-items: center; overflow: hidden; color: #9de6d6; }
+.audioAura { position: absolute; width: 235px; height: 235px; border: 1px solid #77cfc428; border-radius: 50%; box-shadow: 0 0 0 26px #77cfc40a,0 0 0 52px #77cfc407; }
+.audioPill { position: absolute; z-index: 2; top: 27%; width: min(270px,76%); min-height: 66px; padding: 12px 18px; display: flex; align-items: center; gap: 12px; border: 1px solid #8eeadf54; border-radius: 15px; background: #10252ae8; box-shadow: 0 12px 32px #07101488; font: 8px var(--font-geist-mono),monospace; }
+.audioPill>i { width: 7px; height: 7px; background: #8eea8b; border-radius: 50%; box-shadow: 0 0 12px #8eea8b; }
+.audioPill>span { letter-spacing: 1.5px; color: #d3f1e7; }
+.audioPill>b { margin-left: auto; color: #9de6d6; font-size: 9px; white-space: nowrap; }
+.audioBars { position: absolute; bottom: 21%; left: 9%; width: 82%; height: 78px; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.audioBars i,.audioDemoWave i { flex: 1; height: var(--height); border-radius: 5px; background: linear-gradient(0deg,#44a8ad,#afe9c2); opacity: .78; animation: audioBeat 1.05s ease-in-out var(--delay) infinite alternate; }
+.audioCaption { position: absolute; bottom: 7%; font-size: 6px; letter-spacing: 1.6px; color: #74989a; }
+.audioBadge { position: absolute; right: 8%; top: 11%; font: 7px var(--font-geist-mono),monospace; letter-spacing: 1px; color: #85adae; }
+@keyframes audioBeat { from { transform: scaleY(.55); opacity: .58; } to { transform: scaleY(1); opacity: .94; } }
+
 .spatialArt {
   width: 100%;
   height: 100%;
@@ -1458,6 +1480,19 @@
   overflow-wrap: anywhere;
   margin: 10px 0 0;
 }
+
+.audioDemo { border: 1px solid #33744e28; padding: 15px; background: #f5eee31b; }
+.audioDemoTop { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 13px 0 10px; font-size: 11px; }
+.audioDemoTop small { color: #a3dcbe; font: 8px var(--font-geist-mono),monospace; letter-spacing: 1px; }
+.audioRouteButtons { display: flex; gap: 7px; flex-wrap: wrap; }
+.audioRouteButtons button,.audioMirror { min-height: 38px; padding: 8px 11px; border: 1px solid #902d3c38; font-size: 10px; }
+.audioRouteButtons button[aria-pressed=true] { background: var(--red); color: var(--cream); border-color: var(--red); }
+.audioDemoWave { height: 48px; display: flex; align-items: center; gap: 3px; margin: 13px 0; overflow: hidden; }
+.audioDemoWave i { background: linear-gradient(0deg,#b3233a,#efc15b); animation-duration: 1.3s; }
+.audioMirror { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.audioMirror[aria-pressed=true] { color: #1a7444; border-color: #1a74446e; }
+.audioMirror span { font: 8px var(--font-geist-mono),monospace; letter-spacing: 1px; }
+
 .interactionTasks {
   display: flex;
   flex-direction: column;
@@ -1652,6 +1687,9 @@
   }
 }
 @media(max-width:760px) {
+  .card4 .projectOpen { display: flex; min-height: 395px; }
+  .card4 .projectArt { min-height: 230px; height: 260px; }
+  .card4 .cardBottom { border-left: 0; border-top: 1px solid #ffffff20; margin-top: auto; padding: 19px 25px 26px; }
   .nav {
     height: 72px;
     padding: 0 6%;
@@ -2261,3 +2299,5 @@
     font-size: 7px;
   }
 }
+
+@media(prefers-reduced-motion: reduce) { .audioBars i,.audioDemoWave i { animation: none; } }

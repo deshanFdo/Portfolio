@@ -215,3 +215,26 @@
   .archive>a { min-height: 36px; }
 }
 @media(prefers-reduced-motion: reduce) { .monitor,.instrument,.projectCopy,.stationBody { animation: none; } }
+
+.waveProjectCopy { padding: 18px 24px; }
+.waveProjectCopy h3 { margin: 8px 0; font-size: clamp(1.85rem,3vw,2.8rem); }
+.waveProjectCopy p { font-size: .88rem; line-height: 1.48; }
+.waveProjectCopy .tags { margin: 9px 0 4px; }
+.waveProjectPanel { padding: 10px; margin-bottom: 10px; border: 1px solid #3c5064; background: radial-gradient(ellipse at 50% 35%,#1b3441,#101927 72%); }
+.waveProjectTop { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #dbe8f2; font: .65rem var(--mono); letter-spacing: .05em; }
+.waveProjectTop span { display: flex; align-items: center; gap: 7px; }
+.waveProjectTop span i { width: 5px; height: 5px; border-radius: 50%; background: #71e3a2; box-shadow: 0 0 8px #71e3a2; }
+.waveProjectTop>b { color: #9be0ab; font-size: .6rem; }
+.waveProjectRoutes { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: 11px 0 7px; }
+.waveProjectRoutes>span { flex-basis: 100%; color: #92a5bd; font: .57rem var(--mono); letter-spacing: .07em; }
+.waveProjectRoutes button { min-height: 30px; padding: 0 8px; border: 1px solid #46566b; border-radius: 3px; color: #c9d5e4; font-size: .68rem; }
+.waveProjectRoutes button[aria-pressed=true] { color: #1b2029; background: var(--yellow); border-color: var(--yellow); font-weight: 700; }
+.waveProjectMeters { height: 32px; display: flex; align-items: center; gap: 3px; margin: 0 0 8px; overflow: hidden; }
+.waveProjectMeters i { flex: 1; height: var(--height); border-radius: 3px; background: linear-gradient(0deg,#fe4d61,#ffce2a); animation: waveMeter 1.1s ease-in-out var(--delay) infinite alternate; }
+@keyframes waveMeter { from { transform: scaleY(.55); opacity: .55; } to { transform: scaleY(1); opacity: .96; } }
+.waveProjectMirror { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 30px; padding: 0 8px; border: 1px solid #46566b; color: #dce5f1; font-size: .68rem; }
+.waveProjectMirror span { color: var(--yellow); font: .6rem var(--mono); }
+.waveProjectPanel>small { display: block; margin-top: 7px; color: #8e9caf; font-size: .58rem; }
+@media(max-width: 900px) { .waveProjectCopy { padding: 16px 20px; } }
+@media(max-width: 680px) { .waveProjectCopy { padding: 18px; } }
+@media(prefers-reduced-motion: reduce) { .waveProjectMeters i { animation: none; } }

@@ -479,7 +479,7 @@
 }
 .projectTabs {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(5,minmax(0,1fr));
   border-top: 1px solid #162c2530;
   border-bottom: 1px solid #162c2530;
   margin-bottom: 28px;
@@ -622,7 +622,7 @@
   align-items: center;
   min-height: 44px;
 }
-.apiPreview,.taskPreview,.networkPreview,.housePreview {
+.apiPreview,.taskPreview,.networkPreview,.housePreview,.waveDockPreview {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -669,6 +669,43 @@
   color: var(--mint);
   border: 1px solid #69edc944;
 }
+
+.waveDockPreview { width: 100%; min-height: 470px; display: flex; flex-direction: column; color: #e2eee9; background: radial-gradient(ellipse at 48% 44%,#17312d 0%,#101e1b 42%,#0d1714 100%); }
+.dockWindow { width: min(510px,calc(100% - 48px)); margin: 24px auto; padding: 17px; border: 1px solid #80c4a82c; border-radius: 12px; background: linear-gradient(145deg,#15241f,#101a19 72%); box-shadow: 0 20px 65px #02090566,inset 0 1px #ffffff0c; }
+.dockTitle { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.dockTitle>div { display: flex; flex-direction: column; gap: 6px; }
+.dockTitle>div>span,.dockLive,.dockApps>span,.dockMedia>span,.dockSystem>span { font: 7px var(--font-geist-mono),monospace; letter-spacing: 1.15px; color: #86a998; }
+.dockTitle strong { font: 700 24px/1 var(--font-racing),Impact,sans-serif; color: #eef4ee; }
+.dockLive { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid #5cbe8c38; color: #9cd6ac; border-radius: 20px; }
+.dockLive i { width: 5px; height: 5px; border-radius: 50%; background: #74e49a; box-shadow: 0 0 10px #74e49a; }
+.dockTabs { display: grid; grid-template-columns: repeat(4,1fr); gap: 5px; margin: 18px 0; padding: 4px; border-radius: 7px; background: #0b1411; }
+.dockTabs button { min-height: 34px; color: #95aa9f; font-size: 9px; border-radius: 5px; }
+.dockTabs button[aria-pressed=true] { color: #d3f5df; background: #244436; box-shadow: inset 0 0 0 1px #63c78a3d; }
+.dockRoute { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.dockRoute button { min-height: 52px; padding: 5px; border: 1px solid #a0c6ad1a; background: #101c17; color: #a9beb0; font-size: 9px; border-radius: 6px; }
+.dockRoute button i { display: block; width: 5px; height: 5px; margin: 0 auto 5px; border-radius: 50%; background: #607568; }
+.dockRoute button[aria-pressed=true] { border-color: #64d59d87; color: #c3f3cf; background: #1b372b; }
+.dockRoute button[aria-pressed=true] i { background: #77e69b; box-shadow: 0 0 8px #77e69b; }
+.dockWave { height: 70px; margin: 14px 0 7px; display: flex; align-items: center; gap: 3px; overflow: hidden; }
+.dockWave i { flex: 1; height: var(--height); border-radius: 3px; background: linear-gradient(0deg,#48a888,#b5e0a6); opacity: .75; animation: dockSignal 1.2s ease-in-out var(--delay) infinite alternate; }
+@keyframes dockSignal { from { transform: scaleY(.54); opacity: .56; } to { transform: scaleY(1); opacity: .96; } }
+.dockActions { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid #c7ebd414; padding-top: 12px; color: #8ea89a; font: 7px var(--font-geist-mono),monospace; letter-spacing: .7px; }
+.dockActions button { min-height: 34px; padding: 0 10px; border: 1px solid #63816d42; color: #c7d8c9; border-radius: 5px; font: inherit; letter-spacing: .4px; }
+.dockActions button b { margin-left: 8px; color: #83e5a3; }
+.dockApps,.dockMedia,.dockSystem { min-height: 170px; display: flex; flex-direction: column; justify-content: center; gap: 9px; }
+.dockApps>span small { display: block; margin-top: 5px; font: 8px var(--font-geist),sans-serif; letter-spacing: 0; color: #8fa397; }
+.dockApps>button { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 34px; padding: 0 10px; border: 1px solid #94b6a31b; border-radius: 4px; color: #d7e2d9; font-size: 9px; }
+.dockApps>button span { color: #9bd3ae; font: 8px var(--font-geist-mono),monospace; }
+.dockMedia>strong { font: 700 21px/1 var(--font-racing),Impact,sans-serif; }
+.dockMedia>small,.dockSystem>small { font-size: 8px; color: #93a99b; }
+.dockTrack { height: 3px; background: #ffffff20; }
+.dockTrack i { display: block; height: 100%; background: #86e3a3; transition: width .35s; }
+.dockMedia>button { align-self: flex-start; min-height: 34px; padding: 0 11px; border: 1px solid #6fa78349; border-radius: 4px; color: #d9eee0; font-size: 9px; }
+.dockMedia>button b { padding-left: 7px; color: #8ce4a5; }
+.dockSystem>div { display: flex; justify-content: space-between; padding: 10px; border: 1px solid #ffffff12; border-radius: 5px; font-size: 9px; color: #c3d1c7; }
+.dockSystem>div strong { color: #a1e5ac; font: 10px var(--font-geist-mono),monospace; }
+@media(prefers-reduced-motion: reduce) { .dockWave i { animation: none; } }
+
 .apiFlow {
   display: flex;
   align-items: center;
@@ -1764,10 +1801,10 @@
   .projectTabs button:first-child {
     padding-left: 8px;
   }
-  .projectTabs button:nth-child(2) {
+  .projectTabs button:nth-child(2),.projectTabs button:nth-child(4) {
     border-right: 0;
   }
-  .projectTabs button:nth-child(-n+2) {
+  .projectTabs button:nth-child(-n+4) {
     border-bottom: 1px solid #162c251b;
   }
   .projectTabs button>span {
@@ -1810,7 +1847,7 @@
   .workFooter>a {
     font-size: 10px;
   }
-  .apiPreview,.taskPreview,.networkPreview,.housePreview {
+  .apiPreview,.taskPreview,.networkPreview,.housePreview,.waveDockPreview {
     min-height: 410px;
   }
   .previewTop {

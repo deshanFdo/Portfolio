@@ -13,6 +13,17 @@ const stations = [
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "/Portfolio";
 const email = "deshanfernando67@gmail.com";
 
+function WaveDockPanel() {
+  const [output, setOutput] = useState("Bluetooth"), [mirror, setMirror] = useState(false);
+  return <div className={s.waveProjectPanel}>
+    <div className={s.waveProjectTop}><span><i/> WAVEDOCK / OUTPUT MATRIX</span><b aria-live="polite">{output.toUpperCase()} READY</b></div>
+    <div className={s.waveProjectRoutes} role="group" aria-label="Illustrative audio output"><span>MAIN OUTPUT</span>{["AUX", "Bluetooth", "Speakers"].map(name => <button key={name} aria-pressed={output === name} onClick={() => setOutput(name)}>{name}</button>)}</div>
+    <div className={s.waveProjectMeters} aria-hidden="true">{[26,52,35,74,45,89,55,37,78,48,66,30,92,43,70,36,81,58,33,72,46,88,38,63].map((h,i) => <i key={i} style={{ "--height": String(h) + "%", "--delay": String(i * 0.04) + "s" }}/>)}</div>
+    <button className={s.waveProjectMirror} aria-pressed={mirror} onClick={() => setMirror(!mirror)}>Mirror to second output <span>{mirror ? "ON" : "OFF"}</span></button>
+    <small>Illustrative monitor controls · actual routing happens in the desktop app</small>
+  </div>;
+}
+
 function Projects() {
   const [index, setIndex] = useState(0);
   const project = BUILDS[index];
@@ -22,14 +33,15 @@ function Projects() {
         <span>{p.number}</span>{p.name}
       </button>)}
     </div>
-    <article className={s.projectCopy} key={project.kind}>
+    <article className={project.kind === "audio" ? s.waveProjectCopy : s.projectCopy} key={project.kind}>
+      {project.kind === "audio" && <WaveDockPanel/>}
       <div className={s.label}>{project.category}</div>
       <h3>{project.name}</h3>
       <p>{project.text}</p>
       <ul className={s.tags}>{project.stack.map(tech => <li key={tech}>{tech}</li>)}</ul>
       <div className={s.links}>
         {project.source && <a href={project.source} target="_blank" rel="noreferrer">Source code <ExternalLink size={14}/></a>}
-        {project.live && <a href={project.live} target="_blank" rel="noreferrer">Open project <ExternalLink size={14}/></a>}
+        {project.live && <a href={project.live} target="_blank" rel="noreferrer">Open simulator <ExternalLink size={14}/></a>}{project.download && <a href={project.download} target="_blank" rel="noreferrer">Portable Windows EXE <ExternalLink size={14}/></a>}
         {!project.source && <span>Research prototype · in development</span>}
       </div>
     </article>
