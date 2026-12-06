@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,12 +12,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const racing = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  style: ["normal", "italic"],
+  variable: "--font-racing",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://deshanfdo.github.io"),
   alternates: { canonical: "/Portfolio/" },
-  title: "Deshan Fernando — Silverworks / Software Engineer",
+  title: "Deshan Fernando — Software Engineer",
   description:
-    "Explore Deshan Fernando's interactive engineering paddock. Full-stack applications, APIs, AI experiments, and a Mercedes-inspired creative experience. Open to Associate and Junior Software Engineer roles.",
+    "Software Engineer portfolio of Deshan Fernando — WaveDock (AudioSwitch), full-stack systems, backend APIs, and applied AI. Open to Associate and Junior Software Engineer roles.",
   openGraph: {
     title: "Deshan Fernando | Software Engineer Portfolio",
     description:
@@ -45,7 +52,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${racing.variable} antialiased`}
       >
         {children}
       </body>
