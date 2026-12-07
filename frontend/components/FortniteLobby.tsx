@@ -13,6 +13,13 @@ import {
 } from "lucide-react";
 import FortniteCanvas3D from "./FortniteCanvas3D";
 import {
+  BattlePassTab,
+  CareerTab,
+  ItemShopTab,
+  LockerTab,
+  QuestsTab,
+} from "./FortniteTabs";
+import {
   DAILY_QUESTS,
   LOBBY_NEWS,
   PROFILE,
@@ -311,25 +318,19 @@ export default function FortniteLobby({
               </button>
             </div>
           </section>
+        ) : activeTab === "LOCKER" ? (
+          <LockerTab
+            selectedProjectId={selectedProjectId}
+            onSelectProject={setSelectedProjectId}
+          />
+        ) : activeTab === "QUESTS" ? (
+          <QuestsTab />
+        ) : activeTab === "BATTLE PASS" ? (
+          <BattlePassTab />
+        ) : activeTab === "CAREER" ? (
+          <CareerTab />
         ) : (
-          <section className={s.tabStage}>
-            <div className={s.tabHeader}>
-              <h1 className={s.tabTitle}>
-                {activeTab} · Selected Item: {selectedProjectId}
-              </h1>
-              <button
-                type="button"
-                className={s.cyanBtn}
-                onClick={() => setActiveTab("PLAY")}
-              >
-                Back to Lobby
-              </button>
-            </div>
-            <p>
-              {activeTab} view loading in next PR slice. Use the top tabs or
-              press Q / E to return to PLAY.
-            </p>
-          </section>
+          <ItemShopTab />
         )}
       </main>
     </div>
