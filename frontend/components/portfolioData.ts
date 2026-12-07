@@ -6,6 +6,11 @@ export type ProjectCategory =
 
 export type ProjectRarity = "Mythic" | "Legendary" | "Epic" | "Rare";
 
+export interface PowerStat {
+  label: string;
+  value: number;
+}
+
 export interface PortfolioProject {
   id: string;
   num: string;
@@ -15,6 +20,8 @@ export interface PortfolioProject {
   category: ProjectCategory;
   rarity: ProjectRarity;
   featured?: boolean;
+  fortniteImage: string;
+  powerStats: PowerStat[];
   summary: string;
   architecture: string[];
   stack: string[];
@@ -47,6 +54,12 @@ export const PROJECTS: PortfolioProject[] = [
     category: "Systems & Desktop",
     rarity: "Mythic",
     featured: true,
+    fortniteImage: "/images/fortnite/item-wavedock.svg",
+    powerStats: [
+      { label: "Switching Speed", value: 98 },
+      { label: "Idle Efficiency", value: 99 },
+      { label: "Cross-Platform", value: 94 },
+    ],
     summary:
       "Cross-platform desktop utility (originally built as AudioSwitch) that docks an iOS-inspired Dynamic Island at the top edge of the screen to switch 3.5mm AUX, Bluetooth headsets, speakers, and microphones in a single click—without unplugging a cable.",
     architecture: [
@@ -77,6 +90,12 @@ export const PROJECTS: PortfolioProject[] = [
     role: "Full-Stack + ML Engineer",
     category: "AI / ML",
     rarity: "Legendary",
+    fortniteImage: "/images/fortnite/item-floorplan.svg",
+    powerStats: [
+      { label: "Vision Precision", value: 91 },
+      { label: "Pipeline Depth", value: 95 },
+      { label: "3D Geometry", value: 89 },
+    ],
     summary:
       "End-to-end computer-vision pipeline converting 2D architectural floorplan images into structured geometric primitives and procedural 3D house models.",
     architecture: [
@@ -93,6 +112,12 @@ export const PROJECTS: PortfolioProject[] = [
     role: "Backend Engineer",
     category: "Backend",
     rarity: "Epic",
+    fortniteImage: "/images/fortnite/item-taskflow.svg",
+    powerStats: [
+      { label: "API Contracts", value: 95 },
+      { label: "Auth Security", value: 92 },
+      { label: "AI Synthesis", value: 88 },
+    ],
     summary:
       "Structured NestJS task management API backed by PostgreSQL, JWT authentication, OpenAPI specification, and Gemini AI task assistance.",
     architecture: [
@@ -111,6 +136,12 @@ export const PROJECTS: PortfolioProject[] = [
     role: "Full-Stack Developer",
     category: "Full-Stack",
     rarity: "Epic",
+    fortniteImage: "/images/fortnite/item-lawlink.svg",
+    powerStats: [
+      { label: "Real-Time Sync", value: 93 },
+      { label: "Role Isolation", value: 90 },
+      { label: "AI Assistant", value: 87 },
+    ],
     summary:
       "Real-time legal consultation platform connecting clients and lawyers with appointment scheduling, instant messaging, and an AI legal assistant.",
     architecture: [
@@ -129,6 +160,12 @@ export const PROJECTS: PortfolioProject[] = [
     role: "Full-Stack Developer",
     category: "Full-Stack",
     rarity: "Rare",
+    fortniteImage: "/images/fortnite/item-apiportal.svg",
+    powerStats: [
+      { label: "Gateway Auth", value: 92 },
+      { label: "Live Telemetry", value: 89 },
+      { label: "CI/CD Parity", value: 90 },
+    ],
     summary:
       "Real-time developer dashboard aggregating Weather, Stock Market, and Cryptocurrency feeds behind WSO2 API Manager gateway patterns.",
     architecture: [
@@ -147,6 +184,12 @@ export const PROJECTS: PortfolioProject[] = [
     role: "Backend Architect",
     category: "Backend",
     rarity: "Epic",
+    fortniteImage: "/images/fortnite/item-ecommerce.svg",
+    powerStats: [
+      { label: "Cache Speed", value: 96 },
+      { label: "Event Decouple", value: 91 },
+      { label: "Cloud Deploy", value: 88 },
+    ],
     summary:
       "Spring Boot backend decomposed into independent RESTful microservices for product catalog, identity, and order processing.",
     architecture: [
@@ -155,6 +198,48 @@ export const PROJECTS: PortfolioProject[] = [
       "Relational PostgreSQL schemas and Dockerized container deployments on AWS EC2",
     ],
     stack: ["Java", "Spring Boot", "PostgreSQL", "Redis", "RabbitMQ", "Docker", "AWS EC2"],
+  },
+];
+
+export const LOBBY_NEWS = [
+  {
+    tag: "PATCH v1.4.1 · MYTHIC DROP",
+    title: "WaveDock (AudioSwitch)",
+    body: "Dynamic Island audio switcher for Windows & Linux. Per-app split routing, 0–350 ms loopback sync, and ~0% idle CPU.",
+    projectId: "wavedock",
+    image: "/images/fortnite/item-wavedock.svg",
+  },
+  {
+    tag: "LEGENDARY · COMPUTER VISION",
+    title: "AI Floorplan → 3D Generator",
+    body: "YOLO detection + geometric extraction pipeline turning flat architectural floorplans into procedural 3D structures.",
+    projectId: "floorplan-3d",
+    image: "/images/fortnite/item-floorplan.svg",
+  },
+  {
+    tag: "SEASON QUEST · SRI LANKA TELECOM",
+    title: "40% Faster Enterprise APIs",
+    body: "Restructured SQL queries, RBAC middleware for 8+ roles, and React prefetching across production assessor panels.",
+    projectId: "taskflow-ai",
+    image: "/images/fortnite/item-taskflow.svg",
+  },
+];
+
+export const DAILY_QUESTS = [
+  {
+    title: "Ship cross-platform Windows & Linux audio engine",
+    xp: "25,000 XP",
+    progress: "1 / 1",
+  },
+  {
+    title: "Cut SLT API response latency by ~40%",
+    xp: "25,000 XP",
+    progress: "1 / 1",
+  },
+  {
+    title: "Enforce PR CI + Code Reviews on main",
+    xp: "25,000 XP",
+    progress: "1 / 1",
   },
 ];
 

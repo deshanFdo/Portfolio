@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="aura" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#ffd426" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#24e5ff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffd426" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe600"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="deck" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="230" fill="url(#aura)"/>
+  <!-- Soundwave Energy Rings -->
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#ffd426" stroke-width="3" stroke-dasharray="18 12" opacity="0.65"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#24e5ff" stroke-width="3" opacity="0.55"/>
+  <!-- Top Handle -->
+  <path d="M168 175 L188 128 L324 128 L344 175" fill="none" stroke="url(#goldBody)" stroke-width="16" stroke-linejoin="round"/>
+  <!-- Main Boombox / Audio Mixer Chassis -->
+  <rect x="86" y="172" width="340" height="196" rx="26" fill="url(#deck)" stroke="url(#goldBody)" stroke-width="6"/>
+  <!-- Dynamic Island Top Pill -->
+  <rect x="176" y="188" width="160" height="28" rx="14" fill="#05070c" stroke="#24e5ff" stroke-width="2.5"/>
+  <circle cx="198" cy="202" r="5" fill="#ff4d29"/>
+  <rect x="214" y="198" width="76" height="8" rx="4" fill="#24e5ff" opacity="0.8"/>
+  <circle cx="312" cy="202" r="5" fill="#ffd426"/>
+  <!-- Dual Gold/Cyan Speakers -->
+  <circle cx="152" cy="284" r="46" fill="#070b14" stroke="#ffd426" stroke-width="5"/>
+  <circle cx="152" cy="284" r="26" fill="#1e293b" stroke="#24e5ff" stroke-width="3"/>
+  <circle cx="152" cy="284" r="10" fill="#ffd426"/>
+  <circle cx="360" cy="284" r="46" fill="#070b14" stroke="#ffd426" stroke-width="5"/>
+  <circle cx="360" cy="284" r="26" fill="#1e293b" stroke="#24e5ff" stroke-width="3"/>
+  <circle cx="360" cy="284" r="10" fill="#ffd426"/>
+  <!-- Center Live EQ Bars -->
+  <g fill="#24e5ff">
+    <rect x="218" y="274" width="10" height="46" rx="4"/>
+    <rect x="234" y="252" width="10" height="68" rx="4" fill="#ffd426"/>
+    <rect x="251" y="238" width="10" height="82" rx="4"/>
+    <rect x="268" y="258" width="10" height="62" rx="4" fill="#ffd426"/>
+    <rect x="284" y="270" width="10" height="50" rx="4"/>
+  </g>
+</svg>

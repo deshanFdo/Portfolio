@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="amberAura" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cubeTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdba74"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="228" fill="url(#amberAura)"/>
+  <!-- Isometric Base Projector Cube -->
+  <polygon points="256,280 384,335 256,392 128,335" fill="url(#cubeTop)"/>
+  <polygon points="128,335 256,392 256,456 128,398" fill="#1e293b" stroke="#fb923c" stroke-width="4"/>
+  <polygon points="384,335 256,392 256,456 384,398" fill="#0f172a" stroke="#fb923c" stroke-width="4"/>
+  <!-- Holographic Light Beam -->
+  <polygon points="168,318 344,318 386,162 126,162" fill="#38bdf8" opacity="0.16"/>
+  <!-- Projected 3D Wireframe House -->
+  <g stroke="#24e5ff" stroke-width="5" fill="#0f172a" fill-opacity="0.45" stroke-linejoin="round">
+    <polygon points="256,82 356,144 256,204 156,144"/>
+    <polygon points="156,144 256,204 256,304 156,246"/>
+    <polygon points="356,144 256,204 256,304 356,246"/>
+    <polyline points="174,132 256,64 338,132" fill="none" stroke="#ffd426" stroke-width="6"/>
+  </g>
+  <!-- Blueprint Corner Nodes -->
+  <g fill="#ffd426">
+    <circle cx="256" cy="64" r="7"/><circle cx="156" cy="144" r="6"/><circle cx="356" cy="144" r="6"/><circle cx="256" cy="204" r="7"/>
+  </g>
+</svg>
