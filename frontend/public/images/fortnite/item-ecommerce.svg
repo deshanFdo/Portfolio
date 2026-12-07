@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="crateAura" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crateTop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="228" fill="url(#crateAura)"/>
+  <!-- Isometric Armored Microservice Supply Crate -->
+  <polygon points="256,120 404,194 256,268 108,194" fill="url(#crateTop)" stroke="#ffd426" stroke-width="5"/>
+  <polygon points="108,194 256,268 256,418 108,342" fill="#1e1b4b" stroke="#c084fc" stroke-width="5"/>
+  <polygon points="404,194 256,268 256,418 404,342" fill="#0f172a" stroke="#c084fc" stroke-width="5"/>
+  <!-- Gold Straps & Glowing Circuit Nodes -->
+  <polygon points="172,158 320,232 340,222 192,148" fill="#ffd426"/>
+  <rect x="242" y="254" width="28" height="44" rx="5" fill="#ffd426"/>
+  <line x1="142" y1="262" x2="220" y2="302" stroke="#24e5ff" stroke-width="6" stroke-linecap="round"/>
+  <line x1="142" y1="296" x2="220" y2="336" stroke="#c084fc" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="330" cy="306" r="18" fill="#24e5ff" opacity="0.9"/>
+  <circle cx="330" cy="306" r="8" fill="#ffffff"/>
+</svg>

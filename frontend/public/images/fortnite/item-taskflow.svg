@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="epicAura" cx="50%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="crystal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e9d5ff"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#6b21a8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="228" fill="url(#epicAura)"/>
+  <!-- Floating Tactical Tablet -->
+  <rect x="108" y="218" width="296" height="206" rx="24" fill="#0f172a" stroke="#c084fc" stroke-width="6"/>
+  <rect x="128" y="238" width="256" height="166" rx="12" fill="#171033"/>
+  <!-- Checklist Bars -->
+  <rect x="150" y="268" width="26" height="26" rx="6" fill="#24e5ff"/>
+  <rect x="192" y="274" width="166" height="14" rx="5" fill="#e9d5ff" opacity="0.85"/>
+  <rect x="150" y="314" width="26" height="26" rx="6" fill="#c084fc"/>
+  <rect x="192" y="320" width="136" height="14" rx="5" fill="#c084fc" opacity="0.7"/>
+  <rect x="150" y="360" width="26" height="26" rx="6" fill="#ffd426"/>
+  <rect x="192" y="366" width="150" height="14" rx="5" fill="#e9d5ff" opacity="0.7"/>
+  <!-- Floating Rift AI Crystal -->
+  <polygon points="256,56 322,126 256,214 190,126" fill="url(#crystal)" stroke="#f3e8ff" stroke-width="4"/>
+  <line x1="256" y1="56" x2="256" y2="214" stroke="#ffffff" stroke-width="2.5" opacity="0.7"/>
+  <circle cx="148" cy="136" r="10" fill="#24e5ff"/><circle cx="364" cy="136" r="10" fill="#ffd426"/>
+</svg>

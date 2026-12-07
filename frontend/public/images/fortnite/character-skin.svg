@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 820">
+  <defs>
+    <linearGradient id="hoodie" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accentCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#24e5ff"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe600"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="pants" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172033"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <filter id="neonGlow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <!-- Shadow under boots -->
+  <ellipse cx="300" cy="775" rx="135" ry="24" fill="#040817" opacity="0.72"/>
+
+  <!-- Legs & Tactical Boots -->
+  <path d="M235 470 L288 470 L276 705 L218 705 Z" fill="url(#pants)" stroke="#334155" stroke-width="3"/>
+  <path d="M312 470 L365 470 L382 705 L324 705 Z" fill="url(#pants)" stroke="#334155" stroke-width="3"/>
+  <!-- Knee Armor -->
+  <rect x="225" y="560" width="54" height="36" rx="8" fill="#1e293b" stroke="#24e5ff" stroke-width="2.5"/>
+  <rect x="321" y="560" width="54" height="36" rx="8" fill="#1e293b" stroke="#24e5ff" stroke-width="2.5"/>
+  <!-- High-top Sneakers -->
+  <path d="M206 700 L282 700 L284 756 L192 756 Q192 722 206 700 Z" fill="#0f172a" stroke="#64748b" stroke-width="3"/>
+  <rect x="190" y="746" width="96" height="14" rx="5" fill="#24e5ff"/>
+  <path d="M318 700 L394 700 Q408 722 408 756 L316 756 Z" fill="#0f172a" stroke="#64748b" stroke-width="3"/>
+  <rect x="314" y="746" width="96" height="14" rx="5" fill="#24e5ff"/>
+
+  <!-- Left Arm & Holographic Wrist Deck -->
+  <path d="M200 265 L140 390 L165 475 L205 462 L188 395 L226 312 Z" fill="url(#hoodie)" stroke="#334155" stroke-width="3"/>
+  <rect x="150" y="425" width="44" height="30" rx="6" fill="#0b1120" stroke="#ffd426" stroke-width="2.5"/>
+  <!-- Floating Wrist Holo Projection -->
+  <polygon points="105,360 165,336 165,395 105,412" fill="#24e5ff" opacity="0.22" stroke="#24e5ff" stroke-width="2" filter="url(#neonGlow)"/>
+  <line x1="115" y1="368" x2="155" y2="354" stroke="#e0f2fe" stroke-width="2.5"/>
+  <line x1="115" y1="382" x2="148" y2="371" stroke="#ffd426" stroke-width="2.5"/>
+  <circle cx="176" cy="482" r="20" fill="#8d5524"/>
+
+  <!-- Right Arm -->
+  <path d="M400 265 L460 390 L435 475 L395 462 L412 395 L374 312 Z" fill="url(#hoodie)" stroke="#334155" stroke-width="3"/>
+  <rect x="406" y="425" width="44" height="30" rx="6" fill="#0b1120" stroke="#24e5ff" stroke-width="2.5"/>
+  <circle cx="424" cy="482" r="20" fill="#8d5524"/>
+
+  <!-- Torso Tactical Hoodie -->
+  <path d="M210 245 L390 245 L408 320 L378 475 L222 475 L192 320 Z" fill="url(#hoodie)" stroke="#475569" stroke-width="3"/>
+  <!-- Glowing Cyan Shoulder & Chest Seams -->
+  <path d="M214 252 L245 340 L245 465 M386 252 L355 340 L355 465" stroke="url(#accentCyan)" stroke-width="4" fill="none" filter="url(#neonGlow)"/>
+  <!-- Tactical Utility Belt -->
+  <rect x="218" y="446" width="164" height="28" rx="6" fill="#0b1120" stroke="#475569" stroke-width="2.5"/>
+  <rect x="282" y="443" width="36" height="34" rx="5" fill="url(#goldTrim)"/>
+  <!-- Chest Emblem Plate -->
+  <polygon points="300,290 342,315 326,365 274,365 258,315" fill="#091124" stroke="#24e5ff" stroke-width="3"/>
+  <text x="300" y="340" font-family="Arial Black, sans-serif" font-size="26" font-weight="900" fill="#ffd426" text-anchor="middle">DF</text>
+
+  <!-- Hoodie Collar & Head -->
+  <path d="M236 248 Q300 282 364 248 L352 214 L248 214 Z" fill="#111827" stroke="#24e5ff" stroke-width="2.5"/>
+  <!-- Neck & Face -->
+  <rect x="278" y="192" width="44" height="36" rx="10" fill="#8d5524"/>
+  <path d="M250 132 Q250 86 300 86 Q350 86 350 132 L346 184 Q344 214 300 218 Q256 214 254 184 Z" fill="#9c612d"/>
+  <!-- Stylized Hair -->
+  <path d="M244 134 Q246 70 302 72 Q358 74 356 134 Q336 105 300 108 Q265 105 244 134 Z" fill="#0f172a"/>
+  <!-- Translucent Cyan Cyber Visor -->
+  <path d="M254 136 Q300 128 346 136 L340 162 Q300 168 260 162 Z" fill="#24e5ff" opacity="0.82" stroke="#e0f2fe" stroke-width="2.5" filter="url(#neonGlow)"/>
+  <line x1="268" y1="145" x2="294" y2="145" stroke="#ffffff" stroke-width="3" opacity="0.8"/>
+
+  <!-- Futuristic Over-Ear Headphones (AudioSwitch Signature) -->
+  <path d="M236 142 Q232 58 300 58 Q368 58 364 142" stroke="#2563eb" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M242 132 Q240 66 300 66 Q360 66 358 132" stroke="#ffd426" stroke-width="3.5" fill="none"/>
+  <rect x="220" y="122" width="28" height="54" rx="12" fill="#0f172a" stroke="#ffd426" stroke-width="3"/>
+  <rect x="352" y="122" width="28" height="54" rx="12" fill="#0f172a" stroke="#ffd426" stroke-width="3"/>
+  <circle cx="234" cy="149" r="8" fill="#24e5ff"/>
+  <circle cx="366" cy="149" r="8" fill="#24e5ff"/>
+</svg>
