@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Download,
   ExternalLink,
+  Mail,
   ShieldCheck,
   Sparkles,
   Trophy,
@@ -477,7 +478,7 @@ export function ItemShopTab() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {
-      window.location.href = `mailto:${PROFILE.email}`;
+      window.open(PROFILE.gmailComposeUrl, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -514,12 +515,22 @@ export function ItemShopTab() {
           </p>
 
           <div className={s.actionRow}>
-            <button type="button" className={s.goldAction} onClick={claimBundle}>
+            <a
+              href={PROFILE.gmailComposeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={s.goldAction}
+            >
+              <Mail size={16} aria-hidden="true" />
+              <span>Send via Gmail</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            <button type="button" className={s.outlineAction} onClick={claimBundle}>
               <Award size={16} aria-hidden="true" />
               <span>
                 {copied
                   ? "Bundle Claimed! Email Copied"
-                  : `Claim Bundle (${PROFILE.email})`}
+                  : `Copy Email (${PROFILE.email})`}
               </span>
             </button>
             <a

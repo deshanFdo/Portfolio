@@ -11,11 +11,13 @@ import {
   Gamepad2,
   Github,
   Layers,
+  Mail,
   Terminal,
   Volume2,
   X,
 } from "lucide-react";
 import { CREDENTIALS, HIGHLIGHTS } from "./credentialsData";
+import FortniteLobby from "./FortniteLobby";
 import {
   EDUCATION,
   EXPERIENCE,
@@ -23,7 +25,6 @@ import {
   PROFILE,
   PROJECTS,
   ProjectCategory,
-  ProjectRarity,
   STACK_GROUPS,
 } from "./portfolioData";
 import s from "./PortfolioApp.module.css";
@@ -41,26 +42,13 @@ const CATEGORIES: Array<"All" | ProjectCategory> = [
 ];
 
 const NAV_LINKS = [
-  { id: "work", pro: "Work", fn: "Loadout" },
-  { id: "experience", pro: "Experience", fn: "Quests" },
-  { id: "stack", pro: "Stack", fn: "Inventory" },
-  { id: "playbook", pro: "Playbook", fn: "Tactics" },
-  { id: "credentials", pro: "Credentials", fn: "Accolades" },
-  { id: "contact", pro: "Contact", fn: "Squad Up" },
+  { id: "work", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "stack", label: "Stack" },
+  { id: "playbook", label: "Playbook" },
+  { id: "credentials", label: "Credentials" },
+  { id: "contact", label: "Contact" },
 ];
-
-function rarityClass(rarity: ProjectRarity) {
-  switch (rarity) {
-    case "Mythic":
-      return s.rarityMythic;
-    case "Legendary":
-      return s.rarityLegendary;
-    case "Epic":
-      return s.rarityEpic;
-    default:
-      return s.rarityRare;
-  }
-}
 
 export default function PortfolioApp({
   initialTheme = "professional",
@@ -75,19 +63,18 @@ export default function PortfolioApp({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const isFn = theme === "fortnite";
-
   const copyEmail = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      window.location.href = `mailto:${PROFILE.email}`;
+      window.open(PROFILE.gmailComposeUrl, "_blank", "noopener,noreferrer");
     }
   }, []);
 
   useEffect(() => {
+    if (theme !== "professional") return;
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -96,7 +83,7 @@ export default function PortfolioApp({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [theme]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -109,6 +96,10 @@ export default function PortfolioApp({
       dialog.close();
     }
   }, [cmdOpen]);
+
+  if (theme === "fortnite") {
+    return <FortniteLobby onSwitchToPro={() => setTheme("professional")} />;
+  }
 
   const navigateTo = (id: string) => {
     setCmdOpen(false);
@@ -132,17 +123,22 @@ export default function PortfolioApp({
   const cmdActions: CmdAction[] = (
     [
       ...NAV_LINKS.map((item) => ({
-        label: `Jump to ${isFn ? item.fn : item.pro}`,
+        label: `Jump to ${item.label}`,
         onSelect: () => navigateTo(item.id),
         icon: Layers,
       })),
       {
-        label: `Switch to ${isFn ? "Professional" : "Fortnite"} theme`,
+        label: "Switch to Fortnite Lobby theme",
         onSelect: () => {
-          setTheme(isFn ? "professional" : "fortnite");
+          setTheme("fortnite");
           setCmdOpen(false);
         },
         icon: Gamepad2,
+      },
+      {
+        label: "Send Email via Gmail",
+        href: PROFILE.gmailComposeUrl,
+        icon: Mail,
       },
       {
         label: copied ? "Email copied" : `Copy email (${PROFILE.email})`,
@@ -171,7 +167,7 @@ export default function PortfolioApp({
   ).filter((a) => a.label.toLowerCase().includes(query.toLowerCase()));
 
   return (
-    <div className={s.page} data-theme={theme}>
+    <div className={s.page}>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -180,13 +176,13 @@ export default function PortfolioApp({
         <div className={s.topbarInner}>
           <a href="#top" className={s.brand}>
             <span className={s.brandMark}>{PROFILE.monogram}</span>
-            <span>{isFn ? "DF // LOBBY" : PROFILE.name}</span>
+            <span>{PROFILE.name}</span>
           </a>
 
           <nav className={s.nav} aria-label="Primary">
             {NAV_LINKS.map((link) => (
               <a key={link.id} href={`#${link.id}`}>
-                {isFn ? link.fn : link.pro}
+                {link.label}
               </a>
             ))}
           </nav>
@@ -196,7 +192,7 @@ export default function PortfolioApp({
               <button
                 type="button"
                 className={s.themeBtn}
-                aria-pressed={theme === "professional"}
+                aria-pressed={true}
                 onClick={() => setTheme("professional")}
               >
                 Pro
@@ -204,7 +200,7 @@ export default function PortfolioApp({
               <button
                 type="button"
                 className={s.themeBtn}
-                aria-pressed={theme === "fortnite"}
+                aria-pressed={false}
                 onClick={() => setTheme("fortnite")}
               >
                 Fortnite
@@ -238,18 +234,23 @@ export default function PortfolioApp({
           <div>
             <div className={s.statusPill}>
               <span className={s.statusDot} aria-hidden="true" />
-              <span>
-                {isFn ? "READY UP · SQUAD OPEN FOR SWE ROLES" : PROFILE.availability}
-              </span>
+              <span>{PROFILE.availability}</span>
             </div>
-            <h1 className={s.heroTitle}>
-              {isFn ? PROFILE.fortniteHeadline : PROFILE.headline}
-            </h1>
+            <h1 className={s.heroTitle}>{PROFILE.headline}</h1>
             <p className={s.heroBio}>{PROFILE.bio}</p>
             <div className={s.heroActions}>
               <a href="#work" className={s.primaryBtn}>
-                <span>{isFn ? "Inspect Loadout" : "View selected work"}</span>
+                <span>View selected work</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+              <a
+                href={PROFILE.gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={s.secondaryBtn}
+              >
+                <Mail size={14} aria-hidden="true" />
+                <span>Gmail</span>
               </a>
               <button
                 type="button"
@@ -277,19 +278,19 @@ export default function PortfolioApp({
 
           <aside className={s.telemetryBox} aria-label="Engineering profile">
             <div className={s.telemetryRow}>
-              <span>{isFn ? "Class" : "Role"}</span>
+              <span>Role</span>
               <strong>{PROFILE.title}</strong>
             </div>
             <div className={s.telemetryRow}>
-              <span>{isFn ? "Last Match" : "Recent"}</span>
+              <span>Recent</span>
               <strong>SWE Intern · Sri Lanka Telecom</strong>
             </div>
             <div className={s.telemetryRow}>
-              <span>{isFn ? "Mythic Item" : "Flagship"}</span>
+              <span>Flagship</span>
               <strong>WaveDock (AudioSwitch)</strong>
             </div>
             <div className={s.telemetryRow}>
-              <span>{isFn ? "Server" : "Location"}</span>
+              <span>Location</span>
               <strong>{PROFILE.location}</strong>
             </div>
           </aside>
@@ -299,12 +300,8 @@ export default function PortfolioApp({
         <section id="work" className={s.section}>
           <div className={s.sectionHead}>
             <div>
-              <span className={s.kicker}>
-                {isFn ? "01 / LOCKER & LOADOUT" : "01 / SELECTED WORK"}
-              </span>
-              <h2 className={s.sectionTitle}>
-                {isFn ? "Equipped Builds" : "Built & Shipped Systems"}
-              </h2>
+              <span className={s.kicker}>01 / SELECTED WORK</span>
+              <h2 className={s.sectionTitle}>Built &amp; Shipped Systems</h2>
             </div>
             <div className={s.filters} role="group" aria-label="Filter projects">
               {CATEGORIES.map((item) => (
@@ -326,17 +323,9 @@ export default function PortfolioApp({
               <div className={s.cardMeta}>
                 <span className={s.flagshipBadge}>
                   <i aria-hidden="true" />
-                  {isFn
-                    ? `MYTHIC DROP · ${flagship.num}`
-                    : `FLAGSHIP BUILD · ${flagship.num}`}
+                  FLAGSHIP BUILD · {flagship.num}
                 </span>
-                {isFn ? (
-                  <span className={`${s.rarityBadge} ${rarityClass(flagship.rarity)}`}>
-                    {flagship.rarity}
-                  </span>
-                ) : (
-                  <span>{flagship.role}</span>
-                )}
+                <span>{flagship.role}</span>
               </div>
 
               <div className={s.flagshipGrid}>
@@ -401,7 +390,7 @@ export default function PortfolioApp({
 
                 <div className={s.rackPreview} aria-hidden="true">
                   <div className={s.rackHeader}>
-                    <span>{isFn ? "MYTHIC AUDIO RACK" : "WAVEDOCK TELEMETRY"}</span>
+                    <span>WAVEDOCK TELEMETRY</span>
                     <span>WIN / LINUX</span>
                   </div>
                   <div className={s.rackPill}>
@@ -446,15 +435,7 @@ export default function PortfolioApp({
                     <span>
                       {project.num} · {project.category.toUpperCase()}
                     </span>
-                    {isFn ? (
-                      <span
-                        className={`${s.rarityBadge} ${rarityClass(project.rarity)}`}
-                      >
-                        {project.rarity}
-                      </span>
-                    ) : (
-                      <span>{project.role}</span>
-                    )}
+                    <span>{project.role}</span>
                   </div>
                   <h3 className={s.cardTitle}>{project.name}</h3>
                   <p className={s.cardDesc}>{project.summary}</p>
@@ -515,12 +496,8 @@ export default function PortfolioApp({
         <section id="experience" className={s.section}>
           <div className={s.sectionHead}>
             <div>
-              <span className={s.kicker}>
-                {isFn ? "02 / CAREER QUESTS" : "02 / EXPERIENCE & EDUCATION"}
-              </span>
-              <h2 className={s.sectionTitle}>
-                {isFn ? "Battle Log & Training" : "Background"}
-              </h2>
+              <span className={s.kicker}>02 / EXPERIENCE &amp; EDUCATION</span>
+              <h2 className={s.sectionTitle}>Background</h2>
             </div>
           </div>
 
@@ -562,12 +539,8 @@ export default function PortfolioApp({
         <section id="stack" className={s.section}>
           <div className={s.sectionHead}>
             <div>
-              <span className={s.kicker}>
-                {isFn ? "03 / INVENTORY SLOTS" : "03 / TECHNICAL STACK"}
-              </span>
-              <h2 className={s.sectionTitle}>
-                {isFn ? "Active Loadout" : "Core Capabilities"}
-              </h2>
+              <span className={s.kicker}>03 / TECHNICAL STACK</span>
+              <h2 className={s.sectionTitle}>Core Capabilities</h2>
             </div>
           </div>
 
@@ -575,7 +548,7 @@ export default function PortfolioApp({
             {STACK_GROUPS.map((group) => (
               <div key={group.index} className={s.stackCard}>
                 <span className={s.stackIndex}>{group.index}</span>
-                <h3>{isFn ? group.fortniteTitle : group.title}</h3>
+                <h3>{group.title}</h3>
                 <p>{group.description}</p>
                 <ul className={s.tagList}>
                   {group.items.map((item) => (
@@ -591,12 +564,8 @@ export default function PortfolioApp({
         <section id="playbook" className={s.section}>
           <div className={s.sectionHead}>
             <div>
-              <span className={s.kicker}>
-                {isFn ? "04 / BUILD TACTICS" : "04 / ENGINEERING PLAYBOOK"}
-              </span>
-              <h2 className={s.sectionTitle}>
-                {isFn ? "How I Play the Zone" : "How I Build"}
-              </h2>
+              <span className={s.kicker}>04 / ENGINEERING PLAYBOOK</span>
+              <h2 className={s.sectionTitle}>How I Build</h2>
             </div>
           </div>
 
@@ -604,7 +573,7 @@ export default function PortfolioApp({
             {PLAYBOOK.map((item) => (
               <div key={item.index} className={s.stackCard}>
                 <span className={s.stackIndex}>{item.index}</span>
-                <h3>{isFn ? item.fortniteTitle : item.title}</h3>
+                <h3>{item.title}</h3>
                 <p>{item.detail}</p>
               </div>
             ))}
@@ -615,9 +584,7 @@ export default function PortfolioApp({
         <section id="credentials" className={s.section}>
           <div className={s.sectionHead}>
             <div>
-              <span className={s.kicker}>
-                {isFn ? "05 / ACCOLADES & TOURNAMENTS" : "05 / CREDENTIALS & COMPETITIONS"}
-              </span>
+              <span className={s.kicker}>05 / CREDENTIALS &amp; COMPETITIONS</span>
               <h2 className={s.sectionTitle}>Certifications &amp; Events</h2>
             </div>
           </div>
@@ -652,22 +619,26 @@ export default function PortfolioApp({
         <section id="contact" className={s.section}>
           <div className={s.contactBox}>
             <div>
-              <span className={s.kicker}>
-                {isFn ? "06 / SQUAD UP" : "06 / NEXT"}
-              </span>
-              <h2>
-                {isFn
-                  ? "Ready for the next Victory Royale."
-                  : "Let's build something solid."}
-              </h2>
+              <span className={s.kicker}>06 / NEXT</span>
+              <h2>Let&apos;s build something solid.</h2>
               <p>
                 Open to Associate &amp; Junior Software Engineer opportunities.
               </p>
             </div>
             <div className={s.heroActions}>
+              <a
+                href={PROFILE.gmailComposeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={s.primaryBtn}
+              >
+                <Mail size={14} aria-hidden="true" />
+                <span>Send via Gmail</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
               <button
                 type="button"
-                className={s.primaryBtn}
+                className={s.secondaryBtn}
                 onClick={copyEmail}
               >
                 {copied ? (
@@ -692,9 +663,7 @@ export default function PortfolioApp({
       </main>
 
       <footer className={s.footer}>
-        <span>
-          {PROFILE.name} · {isFn ? "Fortnite Lobby Edition" : "Software Engineer"}
-        </span>
+        <span>{PROFILE.name} · Software Engineer</span>
         <span>Built with Next.js · Static Export</span>
       </footer>
 

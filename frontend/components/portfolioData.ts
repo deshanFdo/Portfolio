@@ -40,6 +40,8 @@ export const PROFILE = {
   location: "Colombo, Sri Lanka",
   availability: "Open to Associate / Junior Software Engineer roles",
   email: "deshanfernando67@gmail.com",
+  gmailComposeUrl:
+    "https://mail.google.com/mail/?view=cm&fs=1&to=deshanfernando67@gmail.com&su=Software%20Engineering%20Opportunity%20%E2%80%94%20Deshan%20Fernando&body=Hi%20Deshan%2C%0A%0A",
   github: "https://github.com/deshanFdo",
   cvPath: "/Deshan_Fernando_CV.pdf",
 };

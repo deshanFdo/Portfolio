@@ -3,18 +3,8 @@
   background: #0a0a0b;
   color: #f4f4f5;
   font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
-  transition: background 0.25s ease, color 0.25s ease;
 }
 
-.page[data-theme="fortnite"] {
-  background:
-    radial-gradient(circle at 85% 8%, rgba(36, 229, 255, 0.14), transparent 36%),
-    radial-gradient(circle at 12% 18%, rgba(124, 58, 237, 0.18), transparent 42%),
-    linear-gradient(180deg, #0b1128 0%, #090e20 60%, #070b18 100%);
-  color: #f8fafc;
-}
-
-/* Topbar */
 .topbar {
   position: sticky;
   top: 0;
@@ -22,11 +12,6 @@
   background: rgba(10, 10, 11, 0.88);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid #222327;
-}
-
-.page[data-theme="fortnite"] .topbar {
-  background: rgba(10, 16, 40, 0.9);
-  border-bottom: 2px solid #23346b;
 }
 
 .topbarInner {
@@ -62,14 +47,6 @@
   color: #f4f4f5;
 }
 
-.page[data-theme="fortnite"] .brandMark {
-  background: #ffd426;
-  color: #0b1128;
-  border-color: #ffd426;
-  font-weight: 800;
-  transform: skewX(-8deg);
-}
-
 .nav {
   display: flex;
   align-items: center;
@@ -86,18 +63,6 @@
   color: #f4f4f5;
 }
 
-.page[data-theme="fortnite"] .nav a {
-  color: #cbd5e1;
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-}
-
-.page[data-theme="fortnite"] .nav a:hover {
-  color: #24e5ff;
-}
-
 .topbarActions {
   display: flex;
   align-items: center;
@@ -109,11 +74,6 @@
   border: 1px solid #27282d;
   background: #111215;
   padding: 2px;
-}
-
-.page[data-theme="fortnite"] .themeSwitch {
-  border-color: #2c4185;
-  background: #0d1636;
 }
 
 .themeBtn {
@@ -131,11 +91,6 @@
   background: #f4f4f5;
   color: #0a0a0b;
   font-weight: 700;
-}
-
-.page[data-theme="fortnite"] .themeBtn[aria-pressed="true"] {
-  background: #ffd426;
-  color: #0b1128;
 }
 
 .cmdBtn {
@@ -156,12 +111,6 @@
   color: #f4f4f5;
 }
 
-.page[data-theme="fortnite"] .cmdBtn {
-  border-color: #2c4185;
-  background: #101b42;
-  color: #e2e8f0;
-}
-
 .cvLink {
   display: inline-flex;
   align-items: center;
@@ -176,20 +125,12 @@
   font-weight: 600;
 }
 
-.page[data-theme="fortnite"] .cvLink {
-  background: #24e5ff;
-  border-color: #24e5ff;
-  color: #071024;
-  font-weight: 800;
-}
-
 .main {
   max-width: 1180px;
   margin: 0 auto;
   padding: 0 24px 96px;
 }
 
-/* Hero */
 .hero {
   padding: 68px 0 60px;
   border-bottom: 1px solid #222327;
@@ -197,10 +138,6 @@
   grid-template-columns: 1.4fr 0.9fr;
   gap: 44px;
   align-items: end;
-}
-
-.page[data-theme="fortnite"] .hero {
-  border-bottom: 2px solid #23346b;
 }
 
 .statusPill {
@@ -216,24 +153,12 @@
   margin-bottom: 22px;
 }
 
-.page[data-theme="fortnite"] .statusPill {
-  border: 1px solid #24e5ff;
-  background: rgba(36, 229, 255, 0.1);
-  color: #8cf3ff;
-  transform: skewX(-6deg);
-}
-
 .statusDot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #10b981;
   box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
-}
-
-.page[data-theme="fortnite"] .statusDot {
-  background: #24e5ff;
-  box-shadow: 0 0 10px rgba(36, 229, 255, 0.9);
 }
 
 .heroTitle {
@@ -245,26 +170,12 @@
   color: #fafafa;
 }
 
-.page[data-theme="fortnite"] .heroTitle {
-  font-family: var(--font-racing), var(--font-geist-sans), sans-serif;
-  text-transform: uppercase;
-  font-style: italic;
-  letter-spacing: 0.01em;
-  font-size: clamp(42px, 5.8vw, 68px);
-  color: #ffffff;
-  text-shadow: 0 4px 0 rgba(11, 17, 40, 0.9);
-}
-
 .heroBio {
   font-size: 16px;
   line-height: 1.65;
   color: #a1a1aa;
   max-width: 600px;
   margin: 0 0 28px;
-}
-
-.page[data-theme="fortnite"] .heroBio {
-  color: #cbd5e1;
 }
 
 .heroActions {
@@ -286,16 +197,6 @@
   border: 1px solid #fafafa;
 }
 
-.page[data-theme="fortnite"] .primaryBtn {
-  background: #ffd426;
-  border-color: #ffd426;
-  color: #0b1128;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  transform: skewX(-6deg);
-}
-
 .secondaryBtn {
   display: inline-flex;
   align-items: center;
@@ -308,21 +209,9 @@
   border: 1px solid #27282d;
 }
 
-.page[data-theme="fortnite"] .secondaryBtn {
-  background: #121d47;
-  border-color: #304791;
-  color: #f8fafc;
-}
-
 .telemetryBox {
   border: 1px solid #222327;
   background: #0e0f11;
-}
-
-.page[data-theme="fortnite"] .telemetryBox {
-  border: 2px solid #2b4187;
-  background: rgba(15, 24, 58, 0.85);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
 
 .telemetryRow {
@@ -332,10 +221,6 @@
   padding: 13px 16px;
   border-bottom: 1px solid #1d1e22;
   font-size: 12px;
-}
-
-.page[data-theme="fortnite"] .telemetryRow {
-  border-bottom-color: #21326b;
 }
 
 .telemetryRow:last-child {
@@ -350,24 +235,15 @@
   letter-spacing: 0.05em;
 }
 
-.page[data-theme="fortnite"] .telemetryRow span {
-  color: #7dd3fc;
-}
-
 .telemetryRow strong {
   font-weight: 500;
   color: #e4e4e7;
   text-align: right;
 }
 
-/* Section shared */
 .section {
   padding: 64px 0;
   border-bottom: 1px solid #222327;
-}
-
-.page[data-theme="fortnite"] .section {
-  border-bottom: 1px solid #21326b;
 }
 
 .section:last-of-type {
@@ -393,10 +269,6 @@
   margin-bottom: 8px;
 }
 
-.page[data-theme="fortnite"] .kicker {
-  color: #24e5ff;
-}
-
 .sectionTitle {
   font-size: clamp(24px, 3vw, 32px);
   font-weight: 600;
@@ -404,15 +276,6 @@
   margin: 0;
 }
 
-.page[data-theme="fortnite"] .sectionTitle {
-  font-family: var(--font-racing), var(--font-geist-sans), sans-serif;
-  text-transform: uppercase;
-  font-style: italic;
-  font-size: clamp(28px, 3.6vw, 40px);
-  letter-spacing: 0.02em;
-}
-
-/* Filters */
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -436,20 +299,6 @@
   font-weight: 600;
 }
 
-.page[data-theme="fortnite"] .filterBtn {
-  border-color: #2b4187;
-  background: #101a3f;
-  color: #cbd5e1;
-}
-
-.page[data-theme="fortnite"] .filterBtn[aria-pressed="true"] {
-  background: #ffd426;
-  border-color: #ffd426;
-  color: #0b1128;
-  font-weight: 800;
-}
-
-/* Flagship card */
 .flagship {
   border: 1px solid #2a2c32;
   background: linear-gradient(180deg, #111215 0%, #0c0d0f 100%);
@@ -466,16 +315,6 @@
   right: 0;
   height: 2px;
   background: linear-gradient(90deg, #ff4d29 0%, #f4f4f5 55%, transparent 100%);
-}
-
-.page[data-theme="fortnite"] .flagship {
-  border: 2px solid #ffd426;
-  background: radial-gradient(circle at 90% 10%, rgba(255, 212, 38, 0.14), transparent 45%), #10193a;
-}
-
-.page[data-theme="fortnite"] .flagship::before {
-  height: 4px;
-  background: linear-gradient(90deg, #ffd426 0%, #24e5ff 70%, transparent 100%);
 }
 
 .flagshipGrid {
@@ -504,49 +343,11 @@
   letter-spacing: 0.06em;
 }
 
-.page[data-theme="fortnite"] .flagshipBadge {
-  color: #ffd426;
-  font-weight: 700;
-}
-
 .flagshipBadge i {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: currentColor;
-}
-
-.rarityBadge {
-  padding: 3px 8px;
-  font-family: var(--font-geist-mono), monospace;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.rarityMythic {
-  background: rgba(255, 212, 38, 0.16);
-  border: 1px solid #ffd426;
-  color: #ffd426;
-}
-
-.rarityLegendary {
-  background: rgba(249, 115, 22, 0.16);
-  border: 1px solid #fb923c;
-  color: #fdba74;
-}
-
-.rarityEpic {
-  background: rgba(168, 85, 247, 0.18);
-  border: 1px solid #c084fc;
-  color: #d8b4fe;
-}
-
-.rarityRare {
-  background: rgba(56, 189, 248, 0.16);
-  border: 1px solid #38bdf8;
-  color: #7dd3fc;
 }
 
 .cardTitle {
@@ -570,10 +371,6 @@
   margin: 0 0 20px;
 }
 
-.page[data-theme="fortnite"] .cardDesc {
-  color: #cbd5e1;
-}
-
 .tagList {
   display: flex;
   flex-wrap: wrap;
@@ -592,22 +389,11 @@
   color: #d4d4d8;
 }
 
-.page[data-theme="fortnite"] .tagList li {
-  border-color: #2b4187;
-  background: #0d1534;
-  color: #e2e8f0;
-}
-
 .rackPreview {
   border: 1px solid #25262b;
   background: #09090b;
   padding: 18px;
   font-family: var(--font-geist-mono), monospace;
-}
-
-.page[data-theme="fortnite"] .rackPreview {
-  border-color: #2d448f;
-  background: #091029;
 }
 
 .rackHeader {
@@ -646,10 +432,6 @@
   background: #ff4d29;
 }
 
-.page[data-theme="fortnite"] .rackDot {
-  background: #24e5ff;
-}
-
 .rackSpecs {
   list-style: none;
   padding: 0;
@@ -671,7 +453,6 @@
   color: #e4e4e7;
 }
 
-/* Project grid */
 .projectGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -680,36 +461,17 @@
   border: 1px solid #222327;
 }
 
-.page[data-theme="fortnite"] .projectGrid {
-  background: #223572;
-  border-color: #2b4187;
-  gap: 12px;
-  background: transparent;
-  border: none;
-}
-
 .projectCard {
   background: #0b0c0e;
   padding: 28px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s ease;
 }
 
 .projectCard:hover {
   background: #101114;
-}
-
-.page[data-theme="fortnite"] .projectCard {
-  background: #0f183a;
-  border: 1px solid #2b4187;
-}
-
-.page[data-theme="fortnite"] .projectCard:hover {
-  background: #14204c;
-  border-color: #24e5ff;
-  transform: translateY(-2px);
 }
 
 .details {
@@ -766,17 +528,12 @@
   color: #10b981;
 }
 
-.page[data-theme="fortnite"] .cardLinks a:hover {
-  color: #ffd426;
-}
-
 .mutedLabel {
   font-family: var(--font-geist-mono), monospace;
   font-size: 11px;
   color: #71717a;
 }
 
-/* Experience & Education */
 .twoCol {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -787,11 +544,6 @@
   border: 1px solid #222327;
   background: #0d0e10;
   padding: 24px;
-}
-
-.page[data-theme="fortnite"] .panel {
-  border-color: #2b4187;
-  background: #0f183a;
 }
 
 .expHeader {
@@ -821,20 +573,12 @@
   margin-bottom: 16px;
 }
 
-.page[data-theme="fortnite"] .expSub {
-  color: #24e5ff;
-}
-
 .bulletList {
   margin: 0;
   padding-left: 18px;
   color: #a1a1aa;
   font-size: 13.5px;
   line-height: 1.7;
-}
-
-.page[data-theme="fortnite"] .bulletList {
-  color: #cbd5e1;
 }
 
 .bulletList li + li {
@@ -865,7 +609,6 @@
   color: #71717a;
 }
 
-/* Stack & Playbook */
 .stackGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -874,30 +617,15 @@
   border: 1px solid #222327;
 }
 
-.page[data-theme="fortnite"] .stackGrid {
-  background: transparent;
-  border: none;
-  gap: 12px;
-}
-
 .stackCard {
   background: #0b0c0e;
   padding: 24px;
-}
-
-.page[data-theme="fortnite"] .stackCard {
-  background: #0f183a;
-  border: 1px solid #2b4187;
 }
 
 .stackIndex {
   font-family: var(--font-geist-mono), monospace;
   font-size: 11px;
   color: #71717a;
-}
-
-.page[data-theme="fortnite"] .stackIndex {
-  color: #ffd426;
 }
 
 .stackCard h3 {
@@ -913,7 +641,6 @@
   line-height: 1.6;
 }
 
-/* Credentials & Highlights */
 .credGrid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -925,11 +652,6 @@
   border: 1px solid #222327;
   background: #0d0e10;
   padding: 20px;
-}
-
-.page[data-theme="fortnite"] .credCard {
-  border-color: #2b4187;
-  background: #0f183a;
 }
 
 .credCard h3 {
@@ -947,11 +669,6 @@
 .highlightList {
   border: 1px solid #222327;
   background: #0d0e10;
-}
-
-.page[data-theme="fortnite"] .highlightList {
-  border-color: #2b4187;
-  background: #0f183a;
 }
 
 .highlightRow {
@@ -985,7 +702,6 @@
   color: #d4d4d8;
 }
 
-/* Contact & Footer */
 .contactBox {
   border: 1px solid #27282d;
   background: #0e0f12;
@@ -995,11 +711,6 @@
   align-items: center;
   gap: 24px;
   flex-wrap: wrap;
-}
-
-.page[data-theme="fortnite"] .contactBox {
-  border: 2px solid #24e5ff;
-  background: linear-gradient(135deg, #101b42 0%, #17275c 100%);
 }
 
 .contactBox h2 {
@@ -1030,7 +741,6 @@
   color: #71717a;
 }
 
-/* Command dialog */
 .dialog {
   margin: auto;
   width: min(520px, calc(100vw - 32px));
